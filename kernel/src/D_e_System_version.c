@@ -83,7 +83,7 @@ void GUI(struct limine_framebuffer *fb) {
     draw_text(fb, x+ 10, y + 10, "Press [Esc] to close", 0xFF0000);
 
     draw_text(fb,x + 10, y + 30, "Kernel version: D.Kernel 0.1.5", 0x404040);
-    draw_text(fb,x + 10, y + 40, "Operatingsystem: D.eSystem 6.2.0", 0x404040);
+    draw_text(fb,x + 10, y + 40, "Operatingsystem: D.eSystem 6.2.1", 0x404040);
     if(ui_mode == 1) {
         draw_text(fb,x + 10, y + 50, "UI version: D.UI 13.5", 0x404040);
     } else {
@@ -96,7 +96,7 @@ void GUI(struct limine_framebuffer *fb) {
     }
     
     draw_text(fb, x + 10, y + 70,"Brand: D.electronics", 0x404040);
-    draw_text(fb,x + 10, y + 80, "Codename: Aqua-Lake", 0x404040);
+    draw_text(fb,x + 10, y + 80, "Codename: Nature-Lake", 0x404040);
     draw_text(fb,x + 10, y + 90, "CPU:", 0x404040);
     draw_text(fb, x + 10, y + 100, "RAM (MB)", 0x404040);
 

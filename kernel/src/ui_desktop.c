@@ -110,7 +110,7 @@ void calculator_icon(struct limine_framebuffer *fb) {
 
 
 
-    
+     
 
 
 }

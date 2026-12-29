@@ -26,7 +26,7 @@
 #include "desktop_ui.h"
 #include "thundercalculator.h"
 #include "debug_fw.h"
-
+#include "ui_switch.h"
 
 struct limine_framebuffer *framebuffer;
 struct superblock superblock;
@@ -35,6 +35,8 @@ uint32_t *fb;
 int setup_yes_no;
 int ui_mode;
 int ui_mode_2;
+int os_desys_gen = 6;
+
 
 
 
@@ -141,6 +143,13 @@ void kmain(void) {
     
     if (LIMINE_BASE_REVISION_SUPPORTED(limine_base_revision) == false) {
         hcf();
+    }
+
+    if (os_desys_gen = 6) {
+
+    } else {
+        draw_text(framebuffer,0,160,"Boot rejected because this code is build for D.eSystem 6.2.1 and higher.",0xFF0000 );
+        asm ("hlt");
     }
 
     if (framebuffer_request.response == NULL
@@ -266,6 +275,8 @@ void kernel_loop() {
                 file_viewer_open();
             } else if (key == '7') {
                 open_debug();
+            } else if (key == '\t') {
+                run_ui_switch();
             }
         }
     
@@ -361,7 +372,8 @@ void ASCII_desktop_ui(){
     draw_text(framebuffer, 0, 150, "| 5: D.eShell                          |", 0xFFFFFF);
     draw_text(framebuffer, 0, 160, "| 6: Files                             |", 0xFFFFFF);
     draw_text(framebuffer, 0, 170, "| 7: FAT32 debug                       |", 0xFFFFFF);
-    draw_text(framebuffer, 0, 180, "----------------------------------------", 0xFFFFFF);
+    draw_text(framebuffer, 0, 180, "| Press TAB to switch to GUI!!         |", 0xFFFFFF);
+    draw_text(framebuffer, 0, 190, "----------------------------------------", 0xFFFFFF);
 
 }
 
